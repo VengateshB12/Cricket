@@ -1,0 +1,217 @@
+/* ===== SCOREBOARD ===== */
+.scoreboard-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.scoreboard-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+.scoreboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.match-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.match-badge {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+}
+
+.match-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.match-status.live {
+  background: #ff2d5520;
+  color: var(--accent-red);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.match-status.completed {
+  background: #06d6a020;
+  color: var(--accent-cyan);
+}
+
+.match-venue {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.scoreboard-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 32px 28px;
+}
+
+.score-team {
+  text-align: center;
+}
+
+.score-team-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+}
+
+.dad-logo-sm {
+  background: var(--gradient-devil);
+}
+
+.opp-logo-sm {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+.score-team-name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.score-team-score {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.score-team-batting .score-team-score {
+  color: var(--accent-orange);
+  text-shadow: 0 0 20px #ff6b3540;
+}
+
+.score-team-overs {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.score-vs {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.scoreboard-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.batsman-label,
+.bowler-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 8px;
+}
+
+.batsman-name,
+.bowler-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 8px;
+}
+
+.batsman-score {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-orange);
+}
+
+.bowler-figures {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.match-commentary {
+  padding: 16px 28px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.commentary-item {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.commentary-item:last-child {
+  border-bottom: none;
+}
+
+/* ===== OVERS CHART ===== */
+.overs-chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .scoreboard-teams {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .score-vs {
+    padding: 8px 0;
+  }
+
+  .scoreboard-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
