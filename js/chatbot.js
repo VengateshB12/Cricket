@@ -64,11 +64,11 @@ class DADChatbot {
       },
       nextMatch: {
         patterns: ["next match", "upcoming match", "when do we play", "next game"],
-        response: "📅 Our next match is on **Jul 15, 2026** against **Docker Demons** at Ground A, Zoho Campus! After that, we face **Kubernetes Knights** on Jul 17. The Devils are coming! 🦇"
+        response: "📅 Our next match is on **Jul 15, 2026** against **Temporary Name (Prabhu Raam)** at CDS Turf! After that, we face **Idiyappam** on Jul 17. The Devils are coming! 🦇"
       },
       schedule: {
         patterns: ["schedule", "all matches", "fixture", "calendar", "match list"],
-        response: "📅 Full Schedule:\n\n✅ Jul 05 — vs Null Pointer Strikers → **Won by 42 runs**\n✅ Jul 07 — vs Git Push Panthers → **Won by 6 wickets**\n❌ Jul 09 — vs Segfault Smashers → Lost by 3 runs\n✅ Jul 11 — vs Stack Overflow XI → **Won by 8 wickets**\n🔴 Jul 13 — vs Merge Conflict Monks → **LIVE**\n📅 Jul 15 — vs Docker Demons\n📅 Jul 17 — vs Kubernetes Knights\n📅 Jul 20 — vs Infinite Loop Legends"
+        response: "📅 Full Schedule:\n\n✅ Jul 05 — vs Kattavandi → **Won by 42 runs**\n✅ Jul 07 — vs Nambi Vaanga Point Oda Ponga → **Won by 6 wickets**\n❌ Jul 09 — vs OM.Kaali Opponent Gaali → Lost by 3 runs\n✅ Jul 11 — vs Agentic Cricketers → **Won by 8 wickets**\n🔴 Jul 13 — vs Adchu Thooku Saami → **LIVE**\n📅 Jul 15 — vs Temporary Name (Prabhu Raam)\n📅 Jul 17 — vs Idiyappam"
       },
       record: {
         patterns: ["record", "standing", "performance", "season stats", "overall stats", "how many wins"],
@@ -76,11 +76,11 @@ class DADChatbot {
       },
       wins: {
         patterns: ["win ", "wins", "victories", "how many won"],
-        response: "🏆 We've won **9 out of 12** matches this season — a 75% win rate!\n\nWins:\n✅ vs Null Pointer Strikers — by 42 runs\n✅ vs Git Push Panthers — by 6 wickets\n✅ vs Stack Overflow XI — by 8 wickets\n... and 6 more! Only 2 losses all season. Fear the DAD! 👹"
+        response: "🏆 We've won **9 out of 12** matches this season — a 75% win rate!\n\nWins:\n✅ vs Kattavandi — by 42 runs\n✅ vs Nambi Vaanga Point Oda Ponga — by 6 wickets\n✅ vs Agentic Cricketers — by 8 wickets\n... and 6 more! Only 2 losses all season. Fear the DAD! 👹"
       },
       losses: {
         patterns: ["loss", "lost", "defeat", "how many lost"],
-        response: "😤 We've only lost **2 out of 12** matches!\n\n❌ vs Segfault Smashers — Lost by just 3 runs (so close!)\n❌ One more narrow defeat\n\nBut we learned from every loss and came back stronger. The Devils don't stay down! 🔥"
+        response: "😤 We've only lost **2 out of 12** matches!\n\n❌ vs OM.Kaali Opponent Gaali — Lost by just 3 runs (so close!)\n❌ One more narrow defeat\n\nBut we learned from every loss and came back stronger. The Devils don't stay down! 🔥"
       },
       team: {
         patterns: ["team", "squad", "players", "members", "who all", "lineup", "roster", "list all"],
@@ -120,7 +120,7 @@ class DADChatbot {
       },
       currentMatch: {
         patterns: ["current match", "live score", "score now", "what's the score", "live match"],
-        response: "🏏 **LIVE MATCH**: DAD vs Merge Conflict Monks\n📍 Zoho Arena, Chennai\n\nCheck the Live Scoreboard section for real-time updates! The score is being updated every 4 seconds with ball-by-ball commentary! Scroll up to #scoreboard or click the nav link! 🔥"
+        response: "🏏 **LIVE MATCH**: DAD vs Adchu Thooku Saami\n📍 CDS Turf\n\nCheck the Live Scoreboard section for real-time updates! The score is being updated every 4 seconds with ball-by-ball commentary! Scroll up to #scoreboard or click the nav link! 🔥"
       },
       sixes: {
         patterns: ["six", "sixes", "biggest hit", "power hitting", "how many sixes"],
@@ -132,7 +132,7 @@ class DADChatbot {
       },
       opponent: {
         patterns: ["opponent", "teams we play", "who do we play", "rivals", "other teams", "against"],
-        response: "👻 Teams we've faced and will face:\n\n✅ Null Pointer Strikers — WON by 42 runs\n✅ Git Push Panthers — WON by 6 wickets\n❌ Segfault Smashers — Lost by 3 runs\n✅ Stack Overflow XI — WON by 8 wickets\n🔴 Merge Conflict Monks — LIVE NOW\n📅 Docker Demons — Jul 15\n📅 Kubernetes Knights — Jul 17\n📅 Infinite Loop Legends — Jul 20"
+        response: "👻 Teams we've faced and will face:\n\n✅ Kattavandi — WON by 42 runs\n✅ Nambi Vaanga Point Oda Ponga — WON by 6 wickets\n❌ OM.Kaali Opponent Gaali — Lost by 3 runs\n✅ Agentic Cricketers — WON by 8 wickets\n🔴 Adchu Thooku Saami — LIVE NOW\n📅 Temporary Name (Prabhu Raam) — Jul 15\n📅 Idiyappam — Jul 17"
       },
       awards: {
         patterns: ["award", "trophy", "achievement", "recognition", "hall of"],
@@ -144,11 +144,11 @@ class DADChatbot {
       },
       bestMatch: {
         patterns: ["best match", "best performance", "biggest win", "best game"],
-        response: "🔥 Our biggest win this season was against **Null Pointer Strikers** — won by a massive **42 runs**! Thennarasu scored a blistering half-century while Dhinakar picked up 4 wickets. Complete domination! The opposition crashed harder than a null pointer exception! 💀"
+        response: "🔥 Our biggest win this season was against **Kattavandi** — won by a massive **42 runs**! Thennarasu scored a blistering half-century while Dhinakar picked up 4 wickets. Complete domination! Kattavandi couldn't handle the DAD heat! 💀"
       },
       worstMatch: {
         patterns: ["worst match", "closest loss", "bad game", "tough loss"],
-        response: "😤 Our toughest loss was against **Segfault Smashers** — lost by just **3 runs**! It was heartbreaking but the Devils never forget. We'll get our revenge! Every loss makes us more dangerous! 🔥"
+        response: "😤 Our toughest loss was against **OM.Kaali Opponent Gaali** — lost by just **3 runs**! It was heartbreaking but the Devils never forget. We'll get our revenge! Every loss makes us more dangerous! 🔥"
       },
       batting: {
         patterns: ["batting stats", "batting", "batting order", "who bats", "opening pair", "opener"],

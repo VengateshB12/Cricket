@@ -186,6 +186,16 @@
   border-bottom: none;
 }
 
+.commentary-tagline {
+  color: #ffd700;
+  font-weight: 600;
+  font-style: italic;
+  border-left: 3px solid #ff4400;
+  padding-left: 10px;
+  background: linear-gradient(90deg, #ff440010, transparent);
+  text-shadow: 0 0 8px #ffd70020;
+}
+
 /* ===== OVERS CHART ===== */
 .overs-chart-card {
   background: linear-gradient(180deg, #221010cc, #150808cc);

@@ -49,6 +49,17 @@ class ScoreboardManager {
     this.commentaryIndex++;
 
     this.updateDisplay(outcome, commentary);
+
+    if ((outcome.runs >= 4 || outcome.runs === -1) && Math.random() > 0.4) {
+      var playerKeys = Object.keys(PLAYER_TAGLINES);
+      var key = playerKeys[Math.floor(Math.random() * playerKeys.length)];
+      var lines = PLAYER_TAGLINES[key];
+      var tagline = lines[Math.floor(Math.random() * lines.length)];
+      var self = this;
+      setTimeout(function() {
+        self.addTagline(tagline);
+      }, 1500);
+    }
   }
 
   incrementOvers(overs) {
@@ -94,6 +105,19 @@ class ScoreboardManager {
     }
   }
 
+  addTagline(tagline) {
+    var commentaryEl = document.getElementById("matchCommentary");
+    if (!commentaryEl) return;
+    var item = document.createElement("div");
+    item.className = "commentary-item commentary-tagline";
+    item.textContent = tagline;
+    item.style.animation = "slideInUp 0.3s ease";
+    commentaryEl.insertBefore(item, commentaryEl.firstChild);
+    if (commentaryEl.children.length > 10) {
+      commentaryEl.removeChild(commentaryEl.lastChild);
+    }
+  }
+
   buildOversChart() {
     const container = document.getElementById("oversChartContainer");
     if (!container) return;
@@ -105,7 +129,7 @@ class ScoreboardManager {
 
     let html = '<div class="chart-legend">';
     html += '<span class="legend-item"><span class="legend-dot legend-dad"></span>DAD</span>';
-    html += '<span class="legend-item"><span class="legend-dot legend-opp"></span>MCM</span>';
+    html += '<span class="legend-item"><span class="legend-dot legend-opp"></span>ATS</span>';
     html += '</div>';
     html += '<div class="chart-bars">';
 
