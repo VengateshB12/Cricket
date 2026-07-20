@@ -7,12 +7,17 @@
 }
 
 .scoreboard-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #221010cc, #150808cc);
+  border: 2px solid #ff000030;
   border-radius: 20px;
   overflow: hidden;
   backdrop-filter: blur(10px);
-  animation: border-glow 3s ease-in-out infinite;
+  animation: fire-border-glow 3s ease-in-out infinite;
+}
+
+@keyframes fire-border-glow {
+  0%, 100% { border-color: #ff000030; box-shadow: 0 0 20px #ff000015; }
+  50% { border-color: #ff440060; box-shadow: 0 0 40px #ff000030, 0 0 60px #ff440015; }
 }
 
 .scoreboard-header {
@@ -106,8 +111,8 @@
 }
 
 .score-team-batting .score-team-score {
-  color: var(--accent-orange);
-  text-shadow: 0 0 20px #ff6b3540;
+  color: #ffd700;
+  text-shadow: 0 0 20px #ffd70040, 0 0 40px #ff660020;
 }
 
 .score-team-overs {
@@ -183,8 +188,8 @@
 
 /* ===== OVERS CHART ===== */
 .overs-chart-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #221010cc, #150808cc);
+  border: 1px solid #ff000020;
   border-radius: 16px;
   padding: 28px;
   backdrop-filter: blur(10px);

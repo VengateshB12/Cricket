@@ -19,14 +19,16 @@ class ParticleSystem {
   init() {
     const count = Math.min(80, Math.floor((this.canvas.width * this.canvas.height) / 15000));
     for (let i = 0; i < count; i++) {
+      const r = Math.random();
+      const color = r > 0.7 ? "#ffd700" : r > 0.4 ? "#ff4400" : "#ff0000";
       this.particles.push({
         x: Math.random() * this.canvas.width,
         y: Math.random() * this.canvas.height,
-        size: Math.random() * 2 + 0.5,
+        size: Math.random() * 2.5 + 0.5,
         speedX: (Math.random() - 0.5) * 0.5,
-        speedY: (Math.random() - 0.5) * 0.5,
-        opacity: Math.random() * 0.5 + 0.1,
-        color: Math.random() > 0.7 ? "#ff2d55" : "#ffffff",
+        speedY: (Math.random() - 0.5) * 0.5 - 0.2,
+        opacity: Math.random() * 0.5 + 0.15,
+        color: color,
       });
     }
 
@@ -55,11 +57,17 @@ class ParticleSystem {
   drawParticle(p) {
     this.ctx.beginPath();
     this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    this.ctx.fillStyle =
-      p.color === "#ff2d55"
-        ? `rgba(255, 45, 85, ${p.opacity})`
-        : `rgba(255, 255, 255, ${p.opacity})`;
+    if (p.color === "#ffd700") {
+      this.ctx.fillStyle = `rgba(255, 215, 0, ${p.opacity})`;
+    } else if (p.color === "#ff4400") {
+      this.ctx.fillStyle = `rgba(255, 68, 0, ${p.opacity})`;
+    } else {
+      this.ctx.fillStyle = `rgba(255, 0, 0, ${p.opacity})`;
+    }
+    this.ctx.shadowBlur = 6;
+    this.ctx.shadowColor = p.color;
     this.ctx.fill();
+    this.ctx.shadowBlur = 0;
   }
 
   drawCricketBall(ball) {
@@ -68,9 +76,12 @@ class ParticleSystem {
     this.ctx.rotate(ball.rotation);
     this.ctx.beginPath();
     this.ctx.arc(0, 0, ball.size, 0, Math.PI * 2);
-    this.ctx.fillStyle = `rgba(255, 45, 85, ${ball.opacity})`;
+    this.ctx.fillStyle = `rgba(255, 68, 0, ${ball.opacity})`;
+    this.ctx.shadowBlur = 10;
+    this.ctx.shadowColor = '#ff4400';
     this.ctx.fill();
-    this.ctx.strokeStyle = `rgba(255, 255, 255, ${ball.opacity * 0.5})`;
+    this.ctx.shadowBlur = 0;
+    this.ctx.strokeStyle = `rgba(255, 215, 0, ${ball.opacity * 0.5})`;
     this.ctx.lineWidth = 0.5;
     this.ctx.beginPath();
     this.ctx.arc(0, 0, ball.size * 0.6, 0, Math.PI, false);
@@ -88,7 +99,7 @@ class ParticleSystem {
           this.ctx.beginPath();
           this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
           this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
-          this.ctx.strokeStyle = `rgba(255, 45, 85, ${0.05 * (1 - dist / 120)})`;
+          this.ctx.strokeStyle = `rgba(255, 68, 0, ${0.08 * (1 - dist / 120)})`;
           this.ctx.lineWidth = 0.5;
           this.ctx.stroke();
         }

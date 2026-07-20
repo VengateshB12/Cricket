@@ -13,8 +13,39 @@
   <link rel="stylesheet" href="css/scoreboard.css" />
   <link rel="stylesheet" href="css/horror.css" />
   <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/splash.css" />
 </head>
 <body>
+  <!-- WARNING SPLASH PAGE -->
+  <div class="splash-gate" id="splashGate">
+    <div class="splash-bg-flames"></div>
+    <div class="splash-particles" id="splashParticles"></div>
+    <div class="splash-content">
+      <div class="splash-skull">💀</div>
+      <div class="splash-warning-badge">&#9888; EXTREME DANGER ZONE &#9888;</div>
+      <h1 class="splash-title">
+        <span class="splash-deploy">DEPLOY</span>
+        <span class="splash-aagatha">AAGATHA</span>
+        <span class="splash-devils">DEVILS</span>
+      </h1>
+      <div class="splash-divider"></div>
+      <p class="splash-desc">You are about to enter the territory of the most <strong>feared</strong> and <strong>dangerous</strong> cricket team in Zoho history. Proceed at your own risk.</p>
+      <div class="splash-warnings">
+        <div class="splash-warn-item">&#128128; Not for the faint-hearted</div>
+        <div class="splash-warn-item">&#128293; Heart patients &mdash; viewer discretion advised</div>
+        <div class="splash-warn-item">&#128122; Under 18? Ask your parents first</div>
+        <div class="splash-warn-item">&#9889; Side effects include: fear of our bowling attack</div>
+      </div>
+      <button class="splash-enter-btn" id="splashEnterBtn">
+        <span class="splash-btn-icon">&#128123;</span>
+        <span class="splash-btn-text">I'M BRAVE ENOUGH &mdash; ENTER THE LAIR</span>
+        <span class="splash-btn-icon">&#128123;</span>
+      </button>
+      <p class="splash-chicken">or <span class="splash-chicken-link" id="splashChickenBtn">run away like a scared batsman</span></p>
+      <div class="splash-footer-text">&#9888; The management is not responsible for any nightmares caused by our batting lineup &#9888;</div>
+    </div>
+  </div>
+
   <!-- Horror Floating Elements -->
   <div class="horror-floating" aria-hidden="true">
     <div class="floating-ghost ghost-1">👻</div>
@@ -32,7 +63,14 @@
   <!-- Blood Drip Top -->
   <div class="blood-drip-container" aria-hidden="true">
     <svg class="blood-drip" viewBox="0 0 1440 60" preserveAspectRatio="none">
-      <path d="M0,0 H1440 V10 Q1400,10 1390,30 Q1380,50 1370,30 Q1360,10 1340,10 Q1300,10 1290,40 Q1280,60 1270,40 Q1260,10 1220,10 Q1180,10 1170,25 Q1160,40 1150,25 Q1140,10 1100,10 Q1060,10 1050,35 Q1040,55 1030,35 Q1020,10 980,10 Q940,10 930,20 Q920,35 910,20 Q900,10 860,10 Q820,10 810,45 Q800,60 790,45 Q780,10 740,10 Q700,10 690,30 Q680,50 670,30 Q660,10 620,10 Q580,10 570,25 Q560,40 550,25 Q540,10 500,10 Q460,10 450,40 Q440,60 430,40 Q420,10 380,10 Q340,10 330,20 Q320,35 310,20 Q300,10 260,10 Q220,10 210,35 Q200,55 190,35 Q180,10 140,10 Q100,10 90,25 Q80,45 70,25 Q60,10 20,10 Q10,10 0,10 Z" fill="#8b0000"/>
+      <defs>
+        <linearGradient id="bloodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ff0000"/>
+          <stop offset="50%" style="stop-color:#ff4400"/>
+          <stop offset="100%" style="stop-color:#ff0000"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,0 H1440 V10 Q1400,10 1390,30 Q1380,50 1370,30 Q1360,10 1340,10 Q1300,10 1290,40 Q1280,60 1270,40 Q1260,10 1220,10 Q1180,10 1170,25 Q1160,40 1150,25 Q1140,10 1100,10 Q1060,10 1050,35 Q1040,55 1030,35 Q1020,10 980,10 Q940,10 930,20 Q920,35 910,20 Q900,10 860,10 Q820,10 810,45 Q800,60 790,45 Q780,10 740,10 Q700,10 690,30 Q680,50 670,30 Q660,10 620,10 Q580,10 570,25 Q560,40 550,25 Q540,10 500,10 Q460,10 450,40 Q440,60 430,40 Q420,10 380,10 Q340,10 330,20 Q320,35 310,20 Q300,10 260,10 Q220,10 210,35 Q200,55 190,35 Q180,10 140,10 Q100,10 90,25 Q80,45 70,25 Q60,10 20,10 Q10,10 0,10 Z" fill="url(#bloodGrad)"/>
     </svg>
   </div>
 
@@ -172,7 +210,7 @@
         <div class="scoreboard-footer">
           <div class="current-batsman">
             <span class="batsman-label">Batting:</span>
-            <span class="batsman-name" id="currentBatsman">Venky</span>
+            <span class="batsman-name" id="currentBatsman">Thennarasu</span>
             <span class="batsman-score" id="currentBatsmanScore">45*(28)</span>
           </div>
           <div class="current-bowler">
@@ -206,25 +244,25 @@
     <div class="stats-dashboard">
       <div class="stats-card stat-runs">
         <div class="stat-icon">&#x1F3CF;</div>
-        <div class="stat-number" data-count="1247">0</div>
+        <div class="stat-number" data-count="1389">0</div>
         <div class="stat-label">Total Runs</div>
         <div class="stat-bar"><div class="stat-bar-fill" data-width="85"></div></div>
       </div>
       <div class="stats-card stat-wickets">
         <div class="stat-icon">&#x26A1;</div>
-        <div class="stat-number" data-count="48">0</div>
+        <div class="stat-number" data-count="52">0</div>
         <div class="stat-label">Wickets Taken</div>
         <div class="stat-bar"><div class="stat-bar-fill" data-width="72"></div></div>
       </div>
       <div class="stats-card stat-catches">
         <div class="stat-icon">&#x1F44F;</div>
-        <div class="stat-number" data-count="23">0</div>
+        <div class="stat-number" data-count="27">0</div>
         <div class="stat-label">Catches</div>
         <div class="stat-bar"><div class="stat-bar-fill" data-width="60"></div></div>
       </div>
       <div class="stats-card stat-sixes">
         <div class="stat-icon">&#x1F680;</div>
-        <div class="stat-number" data-count="67">0</div>
+        <div class="stat-number" data-count="71">0</div>
         <div class="stat-label">Sixes Hit</div>
         <div class="stat-bar"><div class="stat-bar-fill" data-width="90"></div></div>
       </div>
@@ -293,50 +331,50 @@
       <div class="award-card">
         <div class="award-badge">👑</div>
         <div class="award-title">Devil King</div>
-        <div class="award-player">Venky</div>
-        <div class="award-reason">Highest run scorer — 342 runs of pure terror</div>
+        <div class="award-player">Thennarasu</div>
+        <div class="award-reason">Captain & highest scorer — 356 runs of pure terror</div>
+        <div class="award-flames-bg"></div>
+      </div>
+      <div class="award-card">
+        <div class="award-badge">🔥</div>
+        <div class="award-title">Hellfire Opener</div>
+        <div class="award-player">Vengatesh</div>
+        <div class="award-reason">312 runs @ SR 152.7 — boundaries from the underworld</div>
         <div class="award-flames-bg"></div>
       </div>
       <div class="award-card">
         <div class="award-badge">⚡</div>
         <div class="award-title">Soul Reaper</div>
-        <div class="award-player">Priya</div>
-        <div class="award-reason">15 wickets — each one a jumpscare for batsmen</div>
+        <div class="award-player">Dhinakar</div>
+        <div class="award-reason">16 wickets — each one a jumpscare for batsmen</div>
         <div class="award-flames-bg"></div>
       </div>
       <div class="award-card">
         <div class="award-badge">🧤</div>
         <div class="award-title">Ghost Hands</div>
-        <div class="award-player">Karthik</div>
-        <div class="award-reason">11 catches/stumpings — nothing escapes the keeper</div>
-        <div class="award-flames-bg"></div>
-      </div>
-      <div class="award-card">
-        <div class="award-badge">🔥</div>
-        <div class="award-title">Hellfire Hitter</div>
-        <div class="award-player">Aravind</div>
-        <div class="award-reason">Strike rate 145.2 — boundaries from the underworld</div>
+        <div class="award-player">Joy Saga</div>
+        <div class="award-reason">13 catches/stumpings — nothing escapes the keeper</div>
         <div class="award-flames-bg"></div>
       </div>
       <div class="award-card">
         <div class="award-badge">🌀</div>
-        <div class="award-title">Vortex Spinner</div>
-        <div class="award-player">Divya</div>
-        <div class="award-reason">Economy 4.8 — spins batsmen into the shadow realm</div>
+        <div class="award-title">Vortex Master</div>
+        <div class="award-player">Navaneeth</div>
+        <div class="award-reason">Economy 4.6 — spins batsmen into the shadow realm</div>
         <div class="award-flames-bg"></div>
       </div>
       <div class="award-card">
         <div class="award-badge">🎯</div>
         <div class="award-title">Clutch Demon</div>
-        <div class="award-player">Rajan</div>
-        <div class="award-reason">Average 33.83 — Mr. Reliable in death overs</div>
+        <div class="award-player">Manoj Prabu</div>
+        <div class="award-reason">Average 38.0 — Mr. Reliable in death overs</div>
         <div class="award-flames-bg"></div>
       </div>
       <div class="award-card">
-        <div class="award-badge">🦄</div>
+        <div class="award-badge">🦇</div>
         <div class="award-title">Shape-Shifter</div>
-        <div class="award-player">Meera</div>
-        <div class="award-reason">Full-stack: 165 runs + 8 wickets. The ultimate all-rounder.</div>
+        <div class="award-player">Yashvanth</div>
+        <div class="award-reason">Full-stack: 182 runs + 6 wickets. The ultimate all-rounder.</div>
         <div class="award-flames-bg"></div>
       </div>
     </div>
@@ -345,12 +383,12 @@
     <div class="horror-stats">
       <div class="horror-stat-card">
         <div class="horror-stat-icon">💀</div>
-        <div class="horror-stat-value" data-count="48">0</div>
+        <div class="horror-stat-value" data-count="52">0</div>
         <div class="horror-stat-label">Souls Collected (Wickets)</div>
       </div>
       <div class="horror-stat-card">
         <div class="horror-stat-icon">🔥</div>
-        <div class="horror-stat-value" data-count="67">0</div>
+        <div class="horror-stat-value" data-count="71">0</div>
         <div class="horror-stat-label">Hellfire Sixes</div>
       </div>
       <div class="horror-stat-card">
@@ -447,6 +485,7 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="js/splash.js"></script>
   <script src="js/data.js"></script>
   <script src="js/particles.js"></script>
   <script src="js/animations.js"></script>

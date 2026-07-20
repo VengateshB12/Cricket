@@ -15,8 +15,8 @@
 }
 
 @keyframes glow-pulse {
-  0%, 100% { filter: drop-shadow(0 0 20px #ff2d5540); }
-  50% { filter: drop-shadow(0 0 40px #ff2d5580); }
+  0%, 100% { filter: drop-shadow(0 0 20px #ff000040) drop-shadow(0 0 40px #ff440020); }
+  50% { filter: drop-shadow(0 0 40px #ff000080) drop-shadow(0 0 60px #ffd70030); }
 }
 
 @keyframes rotate-slow {
@@ -73,8 +73,8 @@
 }
 
 @keyframes border-glow {
-  0%, 100% { border-color: #ff2d5530; }
-  50% { border-color: #ff2d5560; }
+  0%, 100% { border-color: #ff000030; }
+  50% { border-color: #ff440060; }
 }
 
 @keyframes count-pulse {
