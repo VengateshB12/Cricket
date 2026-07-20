@@ -1,8 +1,8 @@
 const TEAM_DATA = {
   name: "Deploy Aagatha Devils",
   shortName: "DAD",
-  tagline: "No bugs. Only wickets.",
-  tournament: "Zoho Internal Cricket Tournament 2026",
+  tagline: "Work-la Pending... Ground-la Trending!",
+  tournament: "CDS Turf Tournament 2026",
   season: {
     matches: 12,
     wins: 9,

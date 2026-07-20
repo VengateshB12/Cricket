@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/chatbot.css" />
   <link rel="stylesheet" href="css/splash.css" />
 </head>
-<body>
+<body style="overflow: hidden;">
   <!-- WARNING SPLASH PAGE -->
   <div class="splash-gate" id="splashGate">
     <div class="splash-bg-flames"></div>
@@ -45,6 +45,7 @@
       <div class="splash-footer-text">&#9888; The management is not responsible for any nightmares caused by our batting lineup &#9888;</div>
     </div>
   </div>
+  <script src="js/splash.js"></script>
 
   <!-- Horror Floating Elements -->
   <div class="horror-floating" aria-hidden="true">
@@ -114,7 +115,7 @@
   <section class="hero" id="home">
     <div class="hero-grid-overlay"></div>
     <div class="hero-content">
-      <div class="hero-badge">ZOHO INTERNAL CRICKET TOURNAMENT 2026</div>
+      <div class="hero-badge">CDS TURF TOURNAMENT 2026</div>
       <div class="team-logo-container" id="teamLogo">
         <!-- SVG Logo injected by JS -->
       </div>
@@ -123,7 +124,7 @@
         <span class="title-line title-aagatha">AAGATHA</span>
         <span class="title-line title-devils">DEVILS</span>
       </h1>
-      <p class="hero-tagline">// No bugs. Only wickets. Fear the DAD. 💀</p>
+      <p class="hero-tagline">// Work-la Pending... Ground-la Trending! 🔥💀</p>
       <div class="hero-stats-row">
         <div class="hero-stat">
           <span class="hero-stat-value" data-count="7">0</span>
@@ -229,7 +230,7 @@
       <!-- Over-by-over chart -->
       <div class="overs-chart-card">
         <h3 class="chart-title">Run Rate / Over</h3>
-        <canvas id="oversChart" width="600" height="200"></canvas>
+        <div class="overs-chart" id="oversChartContainer"></div>
       </div>
     </div>
   </section>
@@ -479,13 +480,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 Deploy Aagatha Devils | Zoho Internal Cricket Tournament</p>
+      <p>&copy; 2026 Deploy Aagatha Devils | CDS Turf Tournament</p>
       <p class="footer-easter">console.log("May your code compile and your batting average rise")</p>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="js/splash.js"></script>
   <script src="js/data.js"></script>
   <script src="js/particles.js"></script>
   <script src="js/animations.js"></script>

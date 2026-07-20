@@ -6,7 +6,7 @@ class ScoreboardManager {
     this.dadWickets = 3;
     this.dadOvers = 14.2;
     this.initLiveUpdates();
-    this.drawOversChart();
+    this.buildOversChart();
   }
 
   initLiveUpdates() {
@@ -94,68 +94,48 @@ class ScoreboardManager {
     }
   }
 
-  drawOversChart() {
-    const canvas = document.getElementById("oversChart");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const width = canvas.width;
-    const height = canvas.height;
+  buildOversChart() {
+    const container = document.getElementById("oversChartContainer");
+    if (!container) return;
 
     const dadData = OVER_BY_OVER.dad;
     const oppData = OVER_BY_OVER.opp;
     const maxVal = Math.max(...dadData, ...oppData);
-    const barWidth = width / (Math.max(dadData.length, oppData.length) * 3 + 1);
+    const maxOvers = Math.max(dadData.length, oppData.length);
 
-    ctx.clearRect(0, 0, width, height);
+    let html = '<div class="chart-legend">';
+    html += '<span class="legend-item"><span class="legend-dot legend-dad"></span>DAD</span>';
+    html += '<span class="legend-item"><span class="legend-dot legend-opp"></span>MCM</span>';
+    html += '</div>';
+    html += '<div class="chart-bars">';
 
-    for (let i = 0; i < 5; i++) {
-      const y = (height * i) / 4;
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-      ctx.strokeStyle = "rgba(255,255,255,0.05)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
+    for (let i = 0; i < maxOvers; i++) {
+      const dadVal = dadData[i] || 0;
+      const oppVal = i < oppData.length ? oppData[i] : null;
+      const dadPct = (dadVal / maxVal) * 100;
+      const oppPct = oppVal !== null ? (oppVal / maxVal) * 100 : 0;
+
+      html += '<div class="chart-over-group">';
+      html += '<div class="chart-bar-pair">';
+
+      html += '<div class="chart-bar-wrap">';
+      if (dadVal > 0) html += '<span class="chart-val">' + dadVal + '</span>';
+      html += '<div class="chart-bar dad-bar" style="height:' + dadPct + '%"></div>';
+      html += '</div>';
+
+      if (oppVal !== null) {
+        html += '<div class="chart-bar-wrap">';
+        if (oppVal > 0) html += '<span class="chart-val opp-val">' + oppVal + '</span>';
+        html += '<div class="chart-bar opp-bar" style="height:' + oppPct + '%"></div>';
+        html += '</div>';
+      }
+
+      html += '</div>';
+      html += '<span class="chart-over-label">' + (i + 1) + '</span>';
+      html += '</div>';
     }
 
-    dadData.forEach((val, i) => {
-      const barHeight = (val / maxVal) * (height - 40);
-      const x = i * barWidth * 3 + barWidth;
-      const y = height - 20 - barHeight;
-
-      const gradient = ctx.createLinearGradient(x, y, x, height - 20);
-      gradient.addColorStop(0, "#ff2d55");
-      gradient.addColorStop(1, "#ff6b35");
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      ctx.roundRect(x, y, barWidth, barHeight, [3, 3, 0, 0]);
-      ctx.fill();
-
-      ctx.fillStyle = "rgba(255,255,255,0.3)";
-      ctx.font = "9px Space Grotesk";
-      ctx.textAlign = "center";
-      ctx.fillText(val, x + barWidth / 2, y - 4);
-    });
-
-    oppData.forEach((val, i) => {
-      const barHeight = (val / maxVal) * (height - 40);
-      const x = i * barWidth * 3 + barWidth * 2;
-      const y = height - 20 - barHeight;
-
-      const gradient = ctx.createLinearGradient(x, y, x, height - 20);
-      gradient.addColorStop(0, "#3b82f6");
-      gradient.addColorStop(1, "#8b5cf6");
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      ctx.roundRect(x, y, barWidth, barHeight, [3, 3, 0, 0]);
-      ctx.fill();
-    });
-
-    dadData.forEach((_, i) => {
-      ctx.fillStyle = "rgba(255,255,255,0.2)";
-      ctx.font = "9px Orbitron";
-      ctx.textAlign = "center";
-      ctx.fillText(i + 1, i * barWidth * 3 + barWidth * 1.5, height - 4);
-    });
+    html += '</div>';
+    container.innerHTML = html;
   }
 }
