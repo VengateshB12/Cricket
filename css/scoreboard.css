@@ -387,6 +387,283 @@
 .dot-six { background: #ff2d55; box-shadow: 0 0 6px #ff2d5560; }
 .dot-wicket { background: #ff4400; box-shadow: 0 0 6px #ff440060; }
 
+/* ===== MATCH MOMENTUM METER ===== */
+.momentum-card {
+  background: linear-gradient(180deg, #221010cc, #150808cc);
+  border: 1px solid #ff000020;
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.momentum-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.momentum-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.momentum-team-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dad-label { color: #ff2d55; }
+.opp-label { color: #3b82f6; }
+
+.momentum-bar-track {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(90deg, #ff2d5520, #15080800 45%, #15080800 55%, #3b82f620);
+  border-radius: 10px;
+  border: 1px solid #ffffff10;
+  overflow: hidden;
+}
+
+.momentum-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 65%;
+  background: linear-gradient(90deg, #ff2d55, #ff6b35);
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 12px #ff2d5540;
+}
+
+.momentum-center-mark {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: #ffffff30;
+}
+
+.momentum-graph {
+  height: 80px;
+  border: 1px solid #ffffff08;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a030310;
+}
+
+.momentum-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.momentum-status {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffd700;
+  text-shadow: 0 0 8px #ffd70030;
+}
+
+/* ===== THEATER MODE ===== */
+.theater-btn-wrap {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.theater-btn {
+  padding: 14px 32px;
+  border: 2px solid #ff440060;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1a0505, #2a0a0a);
+  color: #ffd700;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(255, 0, 0, 0.15);
+}
+
+.theater-btn:hover {
+  border-color: #ff4400;
+  transform: scale(1.05);
+  box-shadow: 0 6px 30px rgba(255, 68, 0, 0.3);
+}
+
+.theater-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #1a0808, #050101);
+  z-index: 10000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: theater-fade-in 0.5s ease;
+}
+
+.theater-overlay.active {
+  display: flex;
+}
+
+@keyframes theater-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.theater-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: 1px solid #ffffff30;
+  color: #fff;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.theater-close:hover {
+  background: #ff440030;
+  border-color: #ff4400;
+}
+
+.theater-content {
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+}
+
+.theater-header {
+  margin-bottom: 40px;
+}
+
+.theater-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  background: #ff2d5520;
+  border: 1px solid #ff2d5540;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ff2d55;
+  animation: pulse-dot 2s ease-in-out infinite;
+  margin-bottom: 12px;
+}
+
+.theater-match {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+.theater-scores {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.theater-team-name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.theater-team-score {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 900;
+  color: #ffd700;
+  line-height: 1;
+  text-shadow: 0 0 30px #ffd70030;
+}
+
+.theater-team-overs {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.theater-vs {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+}
+
+.theater-commentary {
+  min-height: 60px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffd700;
+  padding: 20px;
+  border: 1px solid #ff440020;
+  border-radius: 12px;
+  background: #ff440008;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.theater-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.theater-momentum-bar {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #ff2d5520, #15080800, #3b82f620);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.theater-momentum-fill {
+  height: 100%;
+  width: 65%;
+  background: linear-gradient(90deg, #ff2d55, #ff6b35);
+  border-radius: 4px;
+  transition: width 0.8s ease;
+  box-shadow: 0 0 8px #ff2d5540;
+}
+
+.theater-last-event {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
 /* ===== WAGON WHEEL ===== */
 .wagon-wheel-card {
   background: linear-gradient(180deg, #221010cc, #150808cc);
@@ -576,5 +853,28 @@
 
   .celebration-text {
     font-size: 48px;
+  }
+
+  .momentum-card {
+    padding: 18px;
+  }
+
+  .theater-scores {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .theater-team-score {
+    font-size: 44px;
+  }
+
+  .theater-commentary {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  .theater-close {
+    top: 12px;
+    right: 16px;
   }
 }

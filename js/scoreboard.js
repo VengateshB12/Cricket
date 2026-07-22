@@ -9,8 +9,15 @@ class ScoreboardManager {
     this.wagonRuns = 0;
     this.wagonBoundaries = 0;
     this.wagonSixes = 0;
+    this.momentumScore = 65;
+    this.momentumHistory = [50, 52, 48, 55, 60, 58, 63, 70, 65, 62, 68, 72, 65];
+    this.theaterOpen = false;
+    this.lastCommentary = '';
+    this.prePopulate();
     this.initLiveUpdates();
     this.buildOversChart();
+    this.initMomentum();
+    this.initTheater();
   }
 
   initLiveUpdates() {
@@ -52,10 +59,13 @@ class ScoreboardManager {
     const commentary = DUMMY_COMMENTARY[this.commentaryIndex % DUMMY_COMMENTARY.length];
     this.commentaryIndex++;
 
+    this.lastCommentary = commentary;
     this.updateDisplay(outcome, commentary);
     this.addPitchBall(outcome);
     if (outcome.runs > 0) this.addWagonLine(outcome);
     this.triggerCelebration(outcome);
+    this.updateMomentum(outcome);
+    this.updateTheaterEvent(outcome, commentary);
 
     if ((outcome.runs >= 4 || outcome.runs === -1) && Math.random() > 0.4) {
       var playerKeys = Object.keys(PLAYER_TAGLINES);
@@ -388,6 +398,154 @@ class ScoreboardManager {
     text.style.fontSize = '56px';
     document.body.appendChild(text);
     setTimeout(function() { text.remove(); }, 1200);
+  }
+
+  // ===== PRE-POPULATE PITCH MAP & WAGON WHEEL =====
+  prePopulate() {
+    var self = this;
+    var initialBalls = [
+      { runs: 0, text: "Dot ball" },
+      { runs: 1, text: "Single" },
+      { runs: 4, text: "FOUR!" },
+      { runs: 0, text: "Dot ball" },
+      { runs: 2, text: "Two runs" },
+      { runs: 1, text: "Single" },
+      { runs: 6, text: "SIX!" },
+      { runs: 0, text: "Dot ball" },
+      { runs: 1, text: "Single" },
+      { runs: 4, text: "FOUR!" },
+      { runs: -1, text: "WICKET!" },
+      { runs: 2, text: "Two runs" },
+      { runs: 0, text: "Dot ball" },
+      { runs: 1, text: "Single" },
+      { runs: 4, text: "FOUR!" },
+    ];
+    initialBalls.forEach(function(ball, i) {
+      setTimeout(function() {
+        self.addPitchBall(ball);
+        if (ball.runs > 0) self.addWagonLine(ball);
+      }, i * 80);
+    });
+  }
+
+  // ===== MOMENTUM METER =====
+  initMomentum() {
+    this.updateMomentumDisplay();
+    this.drawMomentumGraph();
+  }
+
+  updateMomentum(outcome) {
+    var shift = 0;
+    if (outcome.runs === 6) shift = 8;
+    else if (outcome.runs === 4) shift = 5;
+    else if (outcome.runs >= 2) shift = 3;
+    else if (outcome.runs === 1) shift = 1;
+    else if (outcome.runs === -1) shift = -10;
+    else if (outcome.runs === 0 && !outcome.extras) shift = -2;
+    else shift = -1;
+
+    this.momentumScore = Math.max(5, Math.min(95, this.momentumScore + shift));
+    this.momentumHistory.push(this.momentumScore);
+    if (this.momentumHistory.length > 30) this.momentumHistory.shift();
+
+    this.updateMomentumDisplay();
+    this.drawMomentumGraph();
+  }
+
+  updateMomentumDisplay() {
+    var fill = document.getElementById('momentumFill');
+    var status = document.getElementById('momentumStatus');
+    var theaterFill = document.getElementById('theaterMomentumFill');
+    if (fill) fill.style.width = this.momentumScore + '%';
+    if (theaterFill) theaterFill.style.width = this.momentumScore + '%';
+    if (status) {
+      if (this.momentumScore > 70) status.textContent = 'DAD dominating! 🔥🔥🔥';
+      else if (this.momentumScore > 55) status.textContent = 'DAD on top! 🔥';
+      else if (this.momentumScore > 45) status.textContent = 'Evenly matched ⚔️';
+      else if (this.momentumScore > 30) status.textContent = 'ATS fighting back! ⚡';
+      else status.textContent = 'ATS in control! 💀';
+    }
+  }
+
+  drawMomentumGraph() {
+    var line = document.getElementById('momentumLine');
+    if (!line) return;
+    var points = [];
+    var len = this.momentumHistory.length;
+    for (var i = 0; i < len; i++) {
+      var x = (i / Math.max(len - 1, 1)) * 400;
+      var y = 80 - (this.momentumHistory[i] / 100) * 80;
+      points.push(x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    line.setAttribute('points', points.join(' '));
+  }
+
+  // ===== THEATER MODE =====
+  initTheater() {
+    var self = this;
+    var openBtn = document.getElementById('theaterBtn');
+    var closeBtn = document.getElementById('theaterClose');
+    var overlay = document.getElementById('theaterOverlay');
+    if (openBtn) {
+      openBtn.addEventListener('click', function() { self.openTheater(); });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() { self.closeTheater(); });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) self.closeTheater();
+      });
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && self.theaterOpen) self.closeTheater();
+    });
+  }
+
+  openTheater() {
+    var overlay = document.getElementById('theaterOverlay');
+    if (overlay) {
+      overlay.classList.add('active');
+      this.theaterOpen = true;
+      document.body.style.overflow = 'hidden';
+      this.syncTheater();
+    }
+  }
+
+  closeTheater() {
+    var overlay = document.getElementById('theaterOverlay');
+    if (overlay) {
+      overlay.classList.remove('active');
+      this.theaterOpen = false;
+      document.body.style.overflow = '';
+    }
+  }
+
+  syncTheater() {
+    var scoreEl = document.getElementById('theaterDadScore');
+    var oversEl = document.getElementById('theaterDadOvers');
+    var commentaryEl = document.getElementById('theaterCommentary');
+    if (scoreEl) scoreEl.textContent = this.dadScore + '/' + this.dadWickets;
+    if (oversEl) oversEl.textContent = '(' + this.dadOvers.toFixed(1) + ' ov)';
+    if (commentaryEl && this.lastCommentary) commentaryEl.textContent = this.lastCommentary;
+  }
+
+  updateTheaterEvent(outcome, commentary) {
+    if (!this.theaterOpen) return;
+    this.syncTheater();
+    var eventEl = document.getElementById('theaterLastEvent');
+    if (eventEl) {
+      var text = outcome.runs === 6 ? '🔥 SIX! 🔥' :
+                 outcome.runs === 4 ? '💥 FOUR! 💥' :
+                 outcome.runs === -1 ? '💀 WICKET! 💀' :
+                 outcome.text;
+      eventEl.textContent = text;
+      eventEl.style.animation = 'none';
+      eventEl.offsetHeight;
+      eventEl.style.animation = 'pulse-dot 2s ease-in-out infinite';
+    }
+    var commentaryEl = document.getElementById('theaterCommentary');
+    if (commentaryEl) commentaryEl.textContent = commentary;
   }
 
   buildOversChart() {

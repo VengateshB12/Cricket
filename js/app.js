@@ -296,6 +296,7 @@ function renderSchedule() {
 
 function initAudio() {
   const toggle = document.getElementById("audioToggle");
+  if (!toggle) return;
   let audioCtx = null;
   let masterGain = null;
   let isPlaying = false;

@@ -219,6 +219,28 @@
         </div>
       </div>
 
+      <!-- Match Momentum Meter -->
+      <div class="momentum-card">
+        <h3 class="chart-title">MATCH MOMENTUM</h3>
+        <div class="momentum-meter" id="momentumMeter">
+          <div class="momentum-labels">
+            <span class="momentum-team-label dad-label">DAD</span>
+            <span class="momentum-team-label opp-label">ATS</span>
+          </div>
+          <div class="momentum-bar-track">
+            <div class="momentum-bar-fill" id="momentumFill"></div>
+            <div class="momentum-center-mark"></div>
+          </div>
+          <div class="momentum-graph" id="momentumGraph">
+            <svg viewBox="0 0 400 80" class="momentum-svg" id="momentumSvg" preserveAspectRatio="none">
+              <line x1="0" y1="40" x2="400" y2="40" stroke="#ffffff10" stroke-width="0.5"/>
+              <polyline id="momentumLine" fill="none" stroke="#ffd700" stroke-width="2" stroke-linejoin="round" points=""/>
+            </svg>
+          </div>
+          <div class="momentum-status" id="momentumStatus">DAD dominating! 🔥</div>
+        </div>
+      </div>
+
       <!-- Over-by-over chart -->
       <div class="overs-chart-card">
         <h3 class="chart-title">Run Rate / Over</h3>
@@ -306,8 +328,45 @@
       </div>
     </div>
 
+    <!-- Theater Mode Button -->
+      <div class="theater-btn-wrap">
+        <button class="theater-btn" id="theaterBtn">🎬 THEATER MODE</button>
+      </div>
+    </div>
+
     <!-- Celebration Overlay -->
     <div class="celebration-overlay" id="celebrationOverlay"></div>
+
+    <!-- Theater Mode Overlay -->
+    <div class="theater-overlay" id="theaterOverlay">
+      <button class="theater-close" id="theaterClose">✕</button>
+      <div class="theater-content">
+        <div class="theater-header">
+          <span class="theater-badge">🔴 LIVE</span>
+          <span class="theater-match">CDS TURF TOURNAMENT 2026</span>
+        </div>
+        <div class="theater-scores">
+          <div class="theater-team">
+            <div class="theater-team-name">Deploy Aagatha Devils</div>
+            <div class="theater-team-score" id="theaterDadScore">142/3</div>
+            <div class="theater-team-overs" id="theaterDadOvers">(14.2 ov)</div>
+          </div>
+          <div class="theater-vs">VS</div>
+          <div class="theater-team">
+            <div class="theater-team-name">Adchu Thooku Saami</div>
+            <div class="theater-team-score">138/7</div>
+            <div class="theater-team-overs">(16.0 ov)</div>
+          </div>
+        </div>
+        <div class="theater-commentary" id="theaterCommentary"></div>
+        <div class="theater-bottom">
+          <div class="theater-momentum-bar">
+            <div class="theater-momentum-fill" id="theaterMomentumFill"></div>
+          </div>
+          <div class="theater-last-event" id="theaterLastEvent">Waiting for next ball...</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Stats Section -->
