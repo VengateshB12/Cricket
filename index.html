@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/chatbot.css" />
   <link rel="stylesheet" href="css/splash.css" />
   <link rel="stylesheet" href="css/mascot.css" />
+  <link rel="stylesheet" href="css/interactive.css" />
 </head>
 <body style="overflow: hidden;">
   <!-- WARNING SPLASH PAGE -->
@@ -328,6 +329,62 @@
       </div>
     </div>
 
+      <!-- Predict the Next Ball Mini-Game -->
+      <div class="predict-card">
+        <h3 class="chart-title">PREDICT THE NEXT BALL</h3>
+        <div class="predict-game" id="predictGame">
+          <div class="predict-prompt" id="predictPrompt">What will the next ball be?</div>
+          <div class="predict-buttons" id="predictButtons">
+            <button class="predict-btn" data-predict="dot">🛡️<span>DOT</span></button>
+            <button class="predict-btn" data-predict="single">🏃<span>SINGLE</span></button>
+            <button class="predict-btn" data-predict="four">💥<span>FOUR</span></button>
+            <button class="predict-btn" data-predict="six">🚀<span>SIX</span></button>
+            <button class="predict-btn" data-predict="wicket">💀<span>WICKET</span></button>
+          </div>
+          <div class="predict-result" id="predictResult"></div>
+          <div class="predict-stats">
+            <div class="predict-stat">
+              <span class="predict-stat-value" id="predictCorrect">0</span>
+              <span class="predict-stat-label">Correct</span>
+            </div>
+            <div class="predict-stat">
+              <span class="predict-stat-value" id="predictTotal">0</span>
+              <span class="predict-stat-label">Total</span>
+            </div>
+            <div class="predict-stat">
+              <span class="predict-stat-value" id="predictAccuracy">0%</span>
+              <span class="predict-stat-label">Accuracy</span>
+            </div>
+            <div class="predict-stat predict-streak-stat">
+              <span class="predict-stat-value" id="predictStreak">0</span>
+              <span class="predict-stat-label">Streak 🔥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Field Placement -->
+      <div class="field-card">
+        <h3 class="chart-title">FIELD PLACEMENT — DRAG FIELDERS</h3>
+        <div class="field-placement" id="fieldPlacement">
+          <svg viewBox="0 0 400 400" class="field-svg" id="fieldSvg">
+            <defs>
+              <radialGradient id="fieldGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3a7a28"/>
+                <stop offset="60%" stop-color="#2d5a1e"/>
+                <stop offset="100%" stop-color="#1a3a10"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="190" fill="url(#fieldGrad)" stroke="#4a8a35" stroke-width="2"/>
+            <circle cx="200" cy="200" r="30" fill="none" stroke="#d4a44c50" stroke-width="1"/>
+            <circle cx="200" cy="200" r="90" fill="none" stroke="#ffffff08" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <rect x="190" y="185" width="20" height="30" rx="2" fill="#d4a44c" opacity="0.5"/>
+          </svg>
+          <div class="field-info">Drag the fielders to set your field</div>
+          <button class="field-reset-btn" id="fieldResetBtn">↻ RESET</button>
+        </div>
+      </div>
+
     <!-- Theater Mode Button -->
       <div class="theater-btn-wrap">
         <button class="theater-btn" id="theaterBtn">🎬 THEATER MODE</button>
@@ -413,6 +470,33 @@
       </div>
       <div class="leaderboard-table" id="leaderboardTable">
         <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- Player vs Player Comparison -->
+    <div class="compare-section">
+      <h3 class="chart-title">PLAYER vs PLAYER</h3>
+      <div class="compare-container" id="compareContainer">
+        <div class="compare-selectors">
+          <select class="compare-select" id="comparePlayer1"></select>
+          <span class="compare-vs">VS</span>
+          <select class="compare-select" id="comparePlayer2"></select>
+        </div>
+        <div class="compare-chart-wrap">
+          <svg viewBox="0 0 400 400" class="compare-svg" id="compareSvg">
+            <polygon id="radarBg" fill="none" stroke="#ffffff15" stroke-width="1"/>
+            <polygon id="radarBg2" fill="none" stroke="#ffffff10" stroke-width="0.5"/>
+            <polygon id="radarBg3" fill="none" stroke="#ffffff08" stroke-width="0.5"/>
+            <g id="radarLabels"></g>
+            <polygon id="radarPlayer1" fill="#ff2d5530" stroke="#ff2d55" stroke-width="2"/>
+            <polygon id="radarPlayer2" fill="#3b82f630" stroke="#3b82f6" stroke-width="2"/>
+          </svg>
+          <div class="compare-legend">
+            <span class="compare-legend-item p1-legend"><span class="compare-dot p1-dot"></span><span id="compareName1">Player 1</span></span>
+            <span class="compare-legend-item p2-legend"><span class="compare-dot p2-dot"></span><span id="compareName2">Player 2</span></span>
+          </div>
+        </div>
+        <div class="compare-stats-bars" id="compareStatsBars"></div>
       </div>
     </div>
   </section>
@@ -624,6 +708,7 @@
   <script src="js/particles.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/scoreboard.js"></script>
+  <script src="js/interactive.js"></script>
   <script src="js/app.js"></script>
   <script src="js/horror.js"></script>
   <script src="js/chatbot.js"></script>
