@@ -224,7 +224,90 @@
         <h3 class="chart-title">Run Rate / Over</h3>
         <div class="overs-chart" id="oversChartContainer"></div>
       </div>
+
+      <!-- 3D Ball Tracker Pitch Map -->
+      <div class="pitch-tracker-card">
+        <h3 class="chart-title">BALL TRACKER — PITCH MAP</h3>
+        <div class="pitch-tracker" id="pitchTracker">
+          <svg viewBox="0 0 200 400" class="pitch-svg">
+            <defs>
+              <linearGradient id="pitchGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2d5a1e"/>
+                <stop offset="50%" stop-color="#3a7a28"/>
+                <stop offset="100%" stop-color="#2d5a1e"/>
+              </linearGradient>
+              <linearGradient id="creaseGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff20"/>
+                <stop offset="100%" stop-color="#ffffff00"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="20" width="160" height="360" rx="4" fill="url(#pitchGrad)" stroke="#4a8a35" stroke-width="1"/>
+            <line x1="20" y1="80" x2="180" y2="80" stroke="#ffffff30" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <line x1="20" y1="200" x2="180" y2="200" stroke="#ffffff20" stroke-width="0.5"/>
+            <line x1="20" y1="320" x2="180" y2="320" stroke="#ffffff30" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <rect x="75" y="60" width="50" height="4" rx="1" fill="#d4a44c" opacity="0.8"/>
+            <rect x="75" y="336" width="50" height="4" rx="1" fill="#d4a44c" opacity="0.8"/>
+            <line x1="60" y1="70" x2="140" y2="70" stroke="#ffffff50" stroke-width="0.8"/>
+            <line x1="60" y1="330" x2="140" y2="330" stroke="#ffffff50" stroke-width="0.8"/>
+            <text x="100" y="15" text-anchor="middle" fill="#ffffff40" font-size="8" font-family="monospace">BOWLER END</text>
+            <text x="100" y="395" text-anchor="middle" fill="#ffffff40" font-size="8" font-family="monospace">BATSMAN END</text>
+          </svg>
+          <div class="pitch-legend">
+            <span class="pitch-legend-item"><span class="pitch-dot dot-dot"></span>Dot</span>
+            <span class="pitch-legend-item"><span class="pitch-dot dot-run"></span>1-3</span>
+            <span class="pitch-legend-item"><span class="pitch-dot dot-four"></span>FOUR</span>
+            <span class="pitch-legend-item"><span class="pitch-dot dot-six"></span>SIX</span>
+            <span class="pitch-legend-item"><span class="pitch-dot dot-wicket"></span>Wicket</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Wagon Wheel -->
+      <div class="wagon-wheel-card">
+        <h3 class="chart-title">WAGON WHEEL — SCORING ZONES</h3>
+        <div class="wagon-wheel" id="wagonWheel">
+          <svg viewBox="0 0 400 400" class="wagon-svg" id="wagonSvg">
+            <defs>
+              <radialGradient id="groundGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3a7a28"/>
+                <stop offset="70%" stop-color="#2d5a1e"/>
+                <stop offset="100%" stop-color="#1a3a10"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="180" fill="url(#groundGrad)" stroke="#4a8a35" stroke-width="1.5"/>
+            <circle cx="200" cy="200" r="120" fill="none" stroke="#ffffff10" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <circle cx="200" cy="200" r="60" fill="none" stroke="#ffffff10" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <line x1="200" y1="20" x2="200" y2="380" stroke="#ffffff08" stroke-width="0.5"/>
+            <line x1="20" y1="200" x2="380" y2="200" stroke="#ffffff08" stroke-width="0.5"/>
+            <line x1="73" y1="73" x2="327" y2="327" stroke="#ffffff08" stroke-width="0.5"/>
+            <line x1="327" y1="73" x2="73" y2="327" stroke="#ffffff08" stroke-width="0.5"/>
+            <rect x="190" y="185" width="20" height="30" rx="2" fill="#d4a44c" opacity="0.6"/>
+            <circle cx="200" cy="200" r="4" fill="#ffd700" opacity="0.8"/>
+            <text x="200" y="16" text-anchor="middle" fill="#ffffff30" font-size="9" font-family="monospace">STRAIGHT</text>
+            <text x="385" y="204" text-anchor="end" fill="#ffffff30" font-size="9" font-family="monospace">POINT</text>
+            <text x="15" y="204" text-anchor="start" fill="#ffffff30" font-size="9" font-family="monospace">MID-ON</text>
+            <text x="200" y="396" text-anchor="middle" fill="#ffffff30" font-size="9" font-family="monospace">FINE LEG</text>
+          </svg>
+          <div class="wagon-stats" id="wagonStats">
+            <div class="wagon-stat-item">
+              <span class="wagon-stat-label">Total Runs</span>
+              <span class="wagon-stat-value" id="wagonTotalRuns">0</span>
+            </div>
+            <div class="wagon-stat-item">
+              <span class="wagon-stat-label">Boundaries</span>
+              <span class="wagon-stat-value" id="wagonBoundaries">0</span>
+            </div>
+            <div class="wagon-stat-item">
+              <span class="wagon-stat-label">Sixes</span>
+              <span class="wagon-stat-value" id="wagonSixes">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebrationOverlay"></div>
   </section>
 
   <!-- Stats Section -->

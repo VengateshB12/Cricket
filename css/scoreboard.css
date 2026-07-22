@@ -335,6 +335,211 @@
   letter-spacing: 0.5px;
 }
 
+/* ===== 3D BALL TRACKER PITCH MAP ===== */
+.pitch-tracker-card {
+  background: linear-gradient(180deg, #221010cc, #150808cc);
+  border: 1px solid #ff000020;
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.pitch-tracker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pitch-svg {
+  width: 220px;
+  height: 440px;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+}
+
+.pitch-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pitch-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.pitch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-dot { background: #666; }
+.dot-run { background: #3b82f6; }
+.dot-four { background: #ffd700; box-shadow: 0 0 6px #ffd70060; }
+.dot-six { background: #ff2d55; box-shadow: 0 0 6px #ff2d5560; }
+.dot-wicket { background: #ff4400; box-shadow: 0 0 6px #ff440060; }
+
+/* ===== WAGON WHEEL ===== */
+.wagon-wheel-card {
+  background: linear-gradient(180deg, #221010cc, #150808cc);
+  border: 1px solid #ff000020;
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.wagon-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.wagon-svg {
+  width: 320px;
+  height: 320px;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+}
+
+.wagon-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.wagon-stat-item {
+  text-align: center;
+}
+
+.wagon-stat-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.wagon-stat-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 12px #ffd70040;
+}
+
+/* ===== CELEBRATION OVERLAY ===== */
+.celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  animation: confetti-fall 2.5s ease-in forwards;
+}
+
+.confetti-piece.square { border-radius: 2px; }
+.confetti-piece.circle { border-radius: 50%; }
+.confetti-piece.strip { width: 4px; height: 14px; border-radius: 2px; }
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+.skull-piece {
+  position: absolute;
+  top: -30px;
+  font-size: 24px;
+  animation: skull-fall 2s ease-in forwards;
+  filter: drop-shadow(0 0 8px #ff000060);
+}
+
+@keyframes skull-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.six-flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ffd70020, transparent 70%);
+  animation: flash-fade 0.6s ease-out forwards;
+  pointer-events: none;
+  z-index: 998;
+}
+
+.wicket-flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ff000020, transparent 70%);
+  animation: flash-fade 0.6s ease-out forwards;
+  pointer-events: none;
+  z-index: 998;
+}
+
+@keyframes flash-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.celebration-text {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  z-index: 1000;
+  pointer-events: none;
+  animation: celebration-pop 1.5s ease-out forwards;
+  text-shadow: 0 0 40px currentColor, 0 0 80px currentColor;
+}
+
+.celebration-text.six-text {
+  color: #ffd700;
+}
+
+.celebration-text.wicket-text {
+  color: #ff2d55;
+}
+
+@keyframes celebration-pop {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+  40% { transform: translate(-50%, -50%) scale(1); }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.8) translateY(-40px); opacity: 0; }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .scoreboard-teams {
@@ -349,5 +554,27 @@
   .scoreboard-footer {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .pitch-svg {
+    width: 180px;
+    height: 360px;
+  }
+
+  .wagon-svg {
+    width: 260px;
+    height: 260px;
+  }
+
+  .wagon-stats {
+    gap: 16px;
+  }
+
+  .wagon-stat-value {
+    font-size: 22px;
+  }
+
+  .celebration-text {
+    font-size: 48px;
   }
 }
