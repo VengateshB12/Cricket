@@ -18,7 +18,7 @@ const TEAM_DATA = {
 const PLAYERS = [
   {
     id: 1,
-    name: "Thennarasu",
+    name: "Puratchi Thalaivar Thennarasu",
     fullName: "Thennarasu R",
     number: 7,
     role: "CAPTAIN / ALL-ROUNDER",
@@ -43,7 +43,7 @@ const PLAYERS = [
   },
   {
     id: 2,
-    name: "Vengatesh",
+    name: "Singa Kutty Vengatesh",
     fullName: "Vengatesh B",
     number: 18,
     role: "OPENING BATSMAN",
@@ -68,7 +68,7 @@ const PLAYERS = [
   },
   {
     id: 3,
-    name: "Dhinakar",
+    name: "Arakkan Dhinakar",
     fullName: "Dhinakar S",
     number: 45,
     role: "FAST BOWLER",
@@ -93,7 +93,7 @@ const PLAYERS = [
   },
   {
     id: 4,
-    name: "Joy Saga",
+    name: "Veera Maaran Joy Saga",
     fullName: "Joy Saga",
     number: 33,
     role: "WICKET-KEEPER / BATSMAN",
@@ -119,7 +119,7 @@ const PLAYERS = [
   },
   {
     id: 5,
-    name: "Navaneeth",
+    name: "Kalki Navaneeth",
     fullName: "Navaneeth K",
     number: 22,
     role: "SPIN BOWLER / BATSMAN",
@@ -144,7 +144,7 @@ const PLAYERS = [
   },
   {
     id: 6,
-    name: "Manoj Prabu",
+    name: "Don Manoj Prabu",
     fullName: "Manoj Prabu",
     number: 11,
     role: "MIDDLE ORDER BATSMAN",
@@ -169,7 +169,7 @@ const PLAYERS = [
   },
   {
     id: 7,
-    name: "Yashvanth",
+    name: "Vikram Vedha Yashvanth",
     fullName: "Yashvanth M",
     number: 99,
     role: "ALL-ROUNDER",

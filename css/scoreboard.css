@@ -576,6 +576,17 @@
   margin-top: 12px;
 }
 
+.theater-video-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #ff440030;
+  box-shadow: 0 0 40px rgba(255, 68, 0, 0.15);
+  background: #000;
+}
+
 .theater-scores {
   display: flex;
   align-items: center;

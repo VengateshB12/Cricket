@@ -106,7 +106,7 @@ function injectLogo() {
   </svg>`;
 
   const teamLogo = document.getElementById("teamLogo");
-  if (teamLogo) teamLogo.innerHTML = logoSvg;
+  if (teamLogo && !teamLogo.querySelector('.hero-logo-img')) teamLogo.innerHTML = logoSvg;
 
   const footerLogo = document.getElementById("footerLogo");
   if (footerLogo) footerLogo.innerHTML = logoSvg;

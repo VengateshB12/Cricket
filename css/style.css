@@ -272,7 +272,7 @@ a { text-decoration: none; color: inherit; }
 .hero-content {
   text-align: center;
   z-index: 2;
-  padding: 0 20px;
+  padding: 80px 20px 0;
 }
 
 .hero-badge {
@@ -297,10 +297,17 @@ a { text-decoration: none; color: inherit; }
 }
 
 .team-logo-container {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto 40px;
+  width: clamp(160px, 22vw, 260px);
+  margin: 0 auto 30px;
   position: relative;
+}
+
+.hero-logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  filter: drop-shadow(0 0 40px rgba(255, 68, 0, 0.3));
 }
 
 .team-logo-container svg {
@@ -460,6 +467,7 @@ a { text-decoration: none; color: inherit; }
   position: relative;
   z-index: 2;
   padding: 120px 60px;
+  margin-bottom: 40px;
   background: #140808ee;
   border-top: 1px solid #ff000015;
 }

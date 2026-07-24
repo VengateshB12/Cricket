@@ -308,15 +308,9 @@ class ScoreboardManager {
     if (sixEl) sixEl.textContent = this.wagonSixes;
   }
 
-  // ===== CELEBRATIONS =====
+  // ===== CELEBRATIONS (disabled) =====
   triggerCelebration(outcome) {
-    if (outcome.runs === 6) {
-      this.showSixCelebration();
-    } else if (outcome.runs === -1) {
-      this.showWicketCelebration();
-    } else if (outcome.runs === 4) {
-      this.showFourFlash();
-    }
+    return;
   }
 
   showSixCelebration() {
@@ -508,6 +502,8 @@ class ScoreboardManager {
       overlay.classList.add('active');
       this.theaterOpen = true;
       document.body.style.overflow = 'hidden';
+      var video = document.getElementById('theaterVideo');
+      if (video) video.src = 'https://www.youtube.com/embed/yJAaMkETk3M?autoplay=1&rel=0';
       this.syncTheater();
     }
   }
@@ -518,6 +514,8 @@ class ScoreboardManager {
       overlay.classList.remove('active');
       this.theaterOpen = false;
       document.body.style.overflow = '';
+      var video = document.getElementById('theaterVideo');
+      if (video) video.src = '';
     }
   }
 

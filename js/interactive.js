@@ -518,7 +518,6 @@
     else outcome = { runs: 0 };
 
     resolvePrediction(outcome);
-    playSoundForOutcome(outcome);
   };
 
   // ===== INIT ALL =====

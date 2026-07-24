@@ -18,6 +18,25 @@
   <link rel="stylesheet" href="css/interactive.css" />
 </head>
 <body style="overflow: hidden;">
+  <!-- HUNT SCREEN — scroll to reveal -->
+  <div class="hunt-screen" id="huntScreen">
+    <div class="hunt-bg"></div>
+    <div class="hunt-word">BEWARE</div>
+    <div class="hunt-scroll-hint">
+      <span>scroll if you dare</span>
+      <div class="hunt-scroll-arrow">&#x25BC;</div>
+    </div>
+    <div class="hunt-eyes" id="huntEyes">
+      <div class="hunt-eye hunt-eye-left">
+        <div class="hunt-pupil"></div>
+      </div>
+      <div class="hunt-eye hunt-eye-right">
+        <div class="hunt-pupil"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hunt-spacer" id="huntSpacer"></div>
+
   <!-- WARNING SPLASH PAGE -->
   <div class="splash-gate" id="splashGate">
     <div class="splash-bg-flames"></div>
@@ -110,7 +129,7 @@
     <div class="hero-content">
       <div class="hero-badge">CDS TURF TOURNAMENT 2026</div>
       <div class="team-logo-container" id="teamLogo">
-        <!-- SVG Logo injected by JS -->
+        <img src="assets/players/logo.png" alt="Deploy Aagatha Devils" class="hero-logo-img">
       </div>
       <h1 class="hero-title">
         <span class="title-line title-deploy">DEPLOY</span>
@@ -401,6 +420,9 @@
         <div class="theater-header">
           <span class="theater-badge">🔴 LIVE</span>
           <span class="theater-match">CDS TURF TOURNAMENT 2026</span>
+        </div>
+        <div class="theater-video-wrap">
+          <iframe id="theaterVideo" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="theater-scores">
           <div class="theater-team">
